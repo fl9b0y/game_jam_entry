@@ -1,0 +1,1947 @@
+[gd_scene load_steps=15 format=3 uid="uid://bl4f6y08kb5nt"]
+
+[ext_resource type="Shader" path="res://ground.gdshader" id="1_bqkr3"]
+[ext_resource type="Script" path="res://player_movement.gd" id="1_cme1y"]
+[ext_resource type="Texture2D" uid="uid://bqy8g3ggs37yk" path="res://icon.svg" id="2_paois"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lnnoi"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_w8ltx"]
+sky_material = SubResource("ProceduralSkyMaterial_lnnoi")
+
+[sub_resource type="Environment" id="Environment_pnwjt"]
+background_mode = 2
+sky = SubResource("Sky_w8ltx")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxe7a"]
+render_priority = 0
+shader = ExtResource("1_bqkr3")
+shader_parameter/ground_color = ExtResource("2_paois")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_smsg1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4wv0"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_2umv5"]
+material = SubResource("StandardMaterial3D_c4wv0")
+left_to_right = -0.5
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ex4qa"]
+points = PackedVector3Array(-0.125207, -0.532801, -0.480507, 0.0227831, 0.47607, 0.498884, 0.169713, 0.559144, 0.464172, 0.231051, -0.803591, 0.320455, 0.40741, 0.651043, -0.243523, -0.482789, 0.594843, 0.0822132, -0.362868, -0.682312, 0.289697, 0.469044, -0.654529, -0.0662713, -0.127444, 0.842701, -0.338103, -0.393435, -0.683942, -0.244717, 0.438255, 0.623309, 0.200849, 0.0841477, 0.977454, 0.114795, -0.0682023, -0.976458, -0.12927, 0.20055, -0.563129, -0.451454, -0.185527, 0.595453, -0.453475, -0.273363, 0.592268, 0.407754, -0.00693649, -0.476823, 0.49966, 0.375821, -0.588614, 0.316955, 0.111579, 0.563059, -0.481177, -0.41725, 0.527866, -0.270497, -0.484546, -0.596972, -0.0665097, -0.279747, 0.908561, 0.0533361, -0.250197, -0.880712, 0.205319, 0.263647, -0.902771, -0.127394, 0.293368, 0.871526, -0.157196, 0.373412, -0.526319, -0.328246, 0.499663, 0.476641, -0.00688856, 0.0531056, 0.875001, 0.324703, -0.154543, -0.590854, 0.465879, -0.0972799, -0.782358, -0.398188, -0.387649, -0.498171, 0.31565, -0.30068, -0.587995, -0.388901)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymjm2"]
+albedo_color = Color(0.443089, 0.140564, 0.0645591, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1325g"]
+top_radius = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhqv2"]
+albedo_color = Color(0, 1, 0.0196078, 1)
+
+[node name="main_world" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pnwjt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="park_ground" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(100, 0.5, 100)
+material = SubResource("ShaderMaterial_cxe7a")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_cme1y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_smsg1")
+
+[node name="indicator" type="MeshInstance3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(-0.457568, 0.201573, 8.81103e-09, 0, -2.18557e-08, 0.5, 0.201573, 0.457568, 2.00009e-08, -0.292945, 1, -0.0802956)
+mesh = SubResource("PrismMesh_2umv5")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 6, 9)
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ex4qa")
+
+[node name="head" type="Node3D" parent="CharacterBody3D"]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head"]
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="tree" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 0.0401878)
+use_collision = true
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree3" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 7.23586)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree3"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree2" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 3.63413)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree2"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree4" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 9.90873)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree4"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree5" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 17.1044)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree5"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree6" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 13.5027)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree6"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree7" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 19.8227)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree7"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree8" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 27.0184)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree8"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree9" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 23.4166)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree9"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree10" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 29.6912)
+use_collision = true
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree10"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree11" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 36.8869)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree11"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree12" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 33.2852)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree12"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree13" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -40.4742)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree13"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree14" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -33.2785)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree14"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree15" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -36.8802)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree15"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree16" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -30.6056)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree16"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree17" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -23.4099)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree17"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree18" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -27.0117)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree18"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree19" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -20.6916)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree19"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree20" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -13.496)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree20"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree21" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -17.0977)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree21"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree22" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree22"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree23" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -3.62743)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree23"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree24" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -7.22917)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree24"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree25" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 0.0401878)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree25"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree26" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 7.23586)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree26"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree27" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 3.63413)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree27"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree28" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 9.90873)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree28"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree29" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 17.1044)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree29"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree30" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 13.5027)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree30"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree31" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 19.8227)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree31"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree32" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 27.0184)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree32"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree97" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -3.24776, 3.30945, -43.1611)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree97"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree129" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -10.6421, 3.30945, 45.7141)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree129"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree130" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -17.823, 3.30945, 46.175)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree130"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree131" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -14.2287, 3.30945, 45.9443)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree131"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree132" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -20.4904, 3.30945, 46.3463)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree132"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree133" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -27.6713, 3.30945, 46.8072)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree133"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree134" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -24.077, 3.30945, 46.5765)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree134"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree135" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -30.384, 3.30945, 46.9814)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree135"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree136" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -37.5649, 3.30945, 47.4424)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree136"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree137" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -33.9705, 3.30945, 47.2116)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree137"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree138" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -40.2322, 3.30945, 47.6136)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree138"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree139" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -47.4132, 3.30945, 48.0746)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree139"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree140" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -43.8189, 3.30945, 47.8438)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree140"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree141" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 29.7505, 3.30945, 42.5182)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree141"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree142" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 22.5696, 3.30945, 42.9792)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree142"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree143" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 26.1639, 3.30945, 42.7484)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree143"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree144" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 19.9022, 3.30945, 43.1504)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree144"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree145" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 12.7212, 3.30945, 43.6114)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree145"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree146" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 16.3156, 3.30945, 43.3806)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree146"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree147" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 10.0085, 3.30945, 43.7855)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree147"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree148" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0656636, 0, -1.02289, 0, 1.025, 0, 1.02289, 0, 0.0656636, 2.8277, 3.30945, 44.2465)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree148"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree149" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 6.422, 3.30945, 44.0157)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree149"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree150" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, 0.160292, 3.30945, 44.4177)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree150"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree151" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -7.0206, 3.30945, 44.8787)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree151"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree152" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -3.42626, 3.30945, 44.6479)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree152"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree153" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -10.6421, 3.30945, 45.7141)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree153"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree154" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -17.823, 3.30945, 46.175)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree154"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree155" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -14.2287, 3.30945, 45.9443)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree155"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree156" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -20.4904, 3.30945, 46.3463)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree156"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree157" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -27.6713, 3.30945, 46.8072)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree157"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree158" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -24.077, 3.30945, 46.5765)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree158"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree159" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -30.384, 3.30945, 46.9814)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree159"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree160" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.064062, 0, -0.997946, 0, 1, 0, 0.997946, 0, 0.064062, -37.5649, 3.30945, 47.4424)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree160"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree161" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999674, 0, 0.0255489, 0, 1, 0, -0.0255489, 0, 0.999674, 35.1449, 3.30945, 43.7793)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree161"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree98" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 3.94257, 3.30945, -42.8837)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree98"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree99" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 0.343515, 3.30945, -43.0225)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree99"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree100" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 6.61345, 3.30945, -42.7807)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree100"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree101" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 13.8038, 3.30945, -42.5033)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree101"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree102" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 10.2048, 3.30945, -42.6422)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree102"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree103" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 16.5201, 3.30945, -42.3986)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree103"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree104" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 23.7104, 3.30945, -42.1212)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree104"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree105" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 20.1113, 3.30945, -42.26)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree105"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree106" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 26.3812, 3.30945, -42.0182)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree106"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree107" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 33.5716, 3.30945, -41.7408)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree107"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree108" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 29.9725, 3.30945, -41.8796)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree108"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree109" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -43.7552, 3.30945, -44.1214)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree109"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree110" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -36.5649, 3.30945, -43.8441)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree110"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree111" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -40.1639, 3.30945, -43.9829)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree111"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree112" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -33.894, 3.30945, -43.741)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree112"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree113" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -26.7036, 3.30945, -43.4637)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree113"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree114" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -30.3027, 3.30945, -43.6025)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree114"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree115" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -23.9873, 3.30945, -43.3589)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree115"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree116" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -16.7971, 3.30945, -43.0816)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree116"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree117" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -20.3961, 3.30945, -43.2204)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree117"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree118" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -14.1262, 3.30945, -42.9785)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree118"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree119" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -6.93584, 3.30945, -42.7012)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree119"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree120" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -10.5349, 3.30945, -42.84)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree120"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree121" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, -3.24776, 3.30945, -43.1611)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree121"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree122" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 3.94257, 3.30945, -42.8837)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree122"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree123" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 0.343515, 3.30945, -43.0225)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree123"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree124" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 6.61345, 3.30945, -42.7807)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree124"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree125" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 13.8038, 3.30945, -42.5033)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree125"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree126" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 10.2048, 3.30945, -42.6422)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree126"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree127" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 16.5201, 3.30945, -42.3986)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree127"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree128" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0385447, 0, 0.999257, 0, 1, 0, -0.999257, 0, 0.0385447, 23.7104, 3.30945, -42.1212)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree128"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree33" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 23.4166)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree33"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree34" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 29.6912)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree34"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree35" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 36.8869)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree35"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree36" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9968, 3.30945, 33.2852)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree36"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree37" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -40.4742)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree37"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree38" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -33.2785)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree38"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree39" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -36.8802)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree39"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree40" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -30.6056)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree40"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree41" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -23.4099)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree41"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree42" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -27.0117)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree42"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree43" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -20.6916)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree43"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree44" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -13.496)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree44"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree45" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -17.0977)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree45"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree46" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree46"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree47" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -3.62743)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree47"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree48" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5985, 3.30945, -7.22917)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree48"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree49" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 0.0401878)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree49"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree174" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.84529, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree174"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree182" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.24097, 3.30945, 5.15818)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree182"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree180" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, -3.09995, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree180"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree181" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, 1.48071, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree181"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree184" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, 4.42136, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree184"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree186" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, 4.42136, 3.30945, -5.88691)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree186"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree183" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, 1.48071, 3.30945, 4.86488)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree183"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree185" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.999936, 0.0113095, 0, -0.0113095, 0.999936, 0, 0, 0, 1, 4.23454, 3.30945, 0.129068)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree185"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree178" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.1616, 3.30945, 1.01762)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree178"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree179" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.51276, 3.30945, 4.14342)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree179"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.0509558, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree175" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7786, 3.30945, -3.62743)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree175"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree176" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9094, 3.30945, -7.22917)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree176"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0.0051074)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree177" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.6948, 3.30945, 0.0401878)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree177"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree50" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 7.23586)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree50"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree51" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 3.63413)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree51"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree52" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 9.90873)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree52"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree53" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 17.1044)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree53"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree54" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 13.5027)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree54"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree55" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 19.8227)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree55"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree56" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 27.0184)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree56"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree57" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 23.4166)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree57"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree58" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 29.6912)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree58"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree59" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 36.8869)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree59"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree60" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 33.2852)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree60"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree61" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -40.4742)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree61"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree62" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -33.2785)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree62"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree63" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -36.8802)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree63"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree64" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -30.6056)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree64"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree65" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -23.4099)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree65"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree66" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -27.0117)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree66"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree67" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -20.6916)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree67"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree68" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -13.496)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree68"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree69" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -17.0977)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree69"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree70" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree70"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree71" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -3.62743)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree71"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree72" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -7.22917)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree72"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree73" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 0.0401878)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree73"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree74" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 7.23586)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree74"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree75" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 3.63413)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree75"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree76" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 9.90873)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree76"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree77" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 17.1044)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree77"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree78" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 13.5027)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree78"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree79" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 19.8227)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree79"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree80" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 27.0184)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree80"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree81" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 23.4166)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree81"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree82" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 29.6912)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree82"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree83" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 36.8869)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree83"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree84" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.0057, 3.30945, 33.2852)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree84"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree85" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -40.4742)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree85"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree86" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -33.2785)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree86"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree87" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -36.8802)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree87"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree88" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -30.6056)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree88"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree89" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -23.4099)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree89"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree90" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -27.0117)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree90"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree91" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -20.6916)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree91"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree92" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -13.496)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree92"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree93" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -17.0977)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree93"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree94" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -10.8231)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree94"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree95" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -3.62743)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree95"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree96" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.4041, 3.30945, -7.22917)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree96"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree162" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 40.4446)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree162"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree163" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 47.6403)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree163"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree164" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 44.0385)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree164"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree165" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 40.4446)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree165"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree166" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 47.6403)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree166"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree167" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8254, 3.30945, 44.0385)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree167"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree168" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 46.3888, 3.30945, 43.9243)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree168"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree169" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 39.197, 3.30945, 44.1581)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree169"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree170" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 42.7968, 3.30945, 44.041)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree170"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree171" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 44.3396, 3.30945, -40.0804)
+use_collision = true
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree171"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree172" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 37.1477, 3.30945, -39.8466)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree172"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="tree173" type="CSGCylinder3D" parent="Trees"]
+transform = Transform3D(0.0324924, 0, -0.999472, 0, 1, 0, 0.999472, 0, 0.0324924, 40.7476, 3.30945, -39.9636)
+height = 5.94596
+material = SubResource("StandardMaterial3D_ymjm2")
+
+[node name="leaf" type="CSGMesh3D" parent="Trees/tree173"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
+mesh = SubResource("CylinderMesh_1325g")
+material = SubResource("StandardMaterial3D_lhqv2")
