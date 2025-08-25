@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://bl4f6y08kb5nt"]
+[gd_scene load_steps=18 format=3 uid="uid://bl4f6y08kb5nt"]
 
 [ext_resource type="Shader" path="res://ground.gdshader" id="1_bqkr3"]
 [ext_resource type="Script" path="res://player_movement.gd" id="1_cme1y"]
 [ext_resource type="Texture2D" uid="uid://bqy8g3ggs37yk" path="res://icon.svg" id="2_paois"]
+[ext_resource type="PackedScene" uid="uid://xnls2x35d3fp" path="res://enemy.tscn" id="4_ks3b6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lnnoi"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -34,6 +35,8 @@ left_to_right = -0.5
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ex4qa"]
 points = PackedVector3Array(-0.125207, -0.532801, -0.480507, 0.0227831, 0.47607, 0.498884, 0.169713, 0.559144, 0.464172, 0.231051, -0.803591, 0.320455, 0.40741, 0.651043, -0.243523, -0.482789, 0.594843, 0.0822132, -0.362868, -0.682312, 0.289697, 0.469044, -0.654529, -0.0662713, -0.127444, 0.842701, -0.338103, -0.393435, -0.683942, -0.244717, 0.438255, 0.623309, 0.200849, 0.0841477, 0.977454, 0.114795, -0.0682023, -0.976458, -0.12927, 0.20055, -0.563129, -0.451454, -0.185527, 0.595453, -0.453475, -0.273363, 0.592268, 0.407754, -0.00693649, -0.476823, 0.49966, 0.375821, -0.588614, 0.316955, 0.111579, 0.563059, -0.481177, -0.41725, 0.527866, -0.270497, -0.484546, -0.596972, -0.0665097, -0.279747, 0.908561, 0.0533361, -0.250197, -0.880712, 0.205319, 0.263647, -0.902771, -0.127394, 0.293368, 0.871526, -0.157196, 0.373412, -0.526319, -0.328246, 0.499663, 0.476641, -0.00688856, 0.0531056, 0.875001, 0.324703, -0.154543, -0.590854, 0.465879, -0.0972799, -0.782358, -0.398188, -0.387649, -0.498171, 0.31565, -0.30068, -0.587995, -0.388901)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l5dmn"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymjm2"]
 albedo_color = Color(0.443089, 0.140564, 0.0645591, 1)
 
@@ -42,6 +45,14 @@ top_radius = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhqv2"]
 albedo_color = Color(0, 1, 0.0196078, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_b0nxp"]
+bake_interval = 10.9
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -3.678, 0, 6.747, 0, 0, 0, 0, 0, 0, -0.307, 0, 7.025, 0, 0, 0, 0, 0, 0, 1.9, 0, 6.058, 0, 0, 0, 0, 0, 0, 2.816, 0, 4.334, 0, 0, 0, 0, 0, 0, 2.278, 0, 2.54, 0, 0, 0, 0, 0, 0, 1.31, 0, 1.672, 0, 0, 0, 0, 0, 0, -0.511, 0, 1.161, 0, 0, 0, 0, 0, 0, -1.9, 0, 0.771, 0, 0, 0, 0, 0, 0, -3.75, 0, 1.919, 0, 0, 0, 0, 0, 0, -4.279, 0, 3.042, 0, 0, 0, 0, 0, 0, -4.201, 0, 4.916),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 11
 
 [node name="main_world" type="Node3D"]
 
@@ -80,6 +91,10 @@ shape = SubResource("ConvexPolygonShape3D_ex4qa")
 [node name="head" type="Node3D" parent="CharacterBody3D"]
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head"]
+
+[node name="second_duck" type="MeshInstance3D" parent="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 1.41552)
+mesh = SubResource("CapsuleMesh_l5dmn")
 
 [node name="Trees" type="Node3D" parent="."]
 
@@ -1945,3 +1960,14 @@ material = SubResource("StandardMaterial3D_ymjm2")
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, 0)
 mesh = SubResource("CylinderMesh_1325g")
 material = SubResource("StandardMaterial3D_lhqv2")
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.803638, -34.4405)
+curve = SubResource("Curve3D_b0nxp")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
+transform = Transform3D(-0.0821883, 0, -0.996607, 0, 1, 0, 0.996607, 0, -0.0821883, -3.678, 0, 6.747)
+
+[node name="enemy" parent="Path3D/PathFollow3D" instance=ExtResource("4_ks3b6")]
+transform = Transform3D(-0.082189, 0, 0.996617, 0, 1, 0, -0.996617, 0, -0.082189, -0.717953, 0, 0.382329)
+skeleton = NodePath("../../..")

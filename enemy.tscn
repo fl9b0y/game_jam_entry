@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://xnls2x35d3fp"]
+
+[ext_resource type="Script" path="res://detection.gd" id="1_rjeuc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hfsx"]
+albedo_color = Color(0.588314, 0.281363, 0.147204, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8s25p"]
+material = SubResource("StandardMaterial3D_5hfsx")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1qgh2"]
+radius = 1.935
+
+[node name="enemy" type="MeshInstance3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_8s25p")
+script = ExtResource("1_rjeuc")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_1qgh2")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="body_entered"]
